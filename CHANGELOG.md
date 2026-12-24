@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.0.0 - 2026-12-24
+
+中国 PEDV S 基因分型数据集更新至 2026 年。去除重复序列、明确标注的实验室传代株及疫苗或减毒株，以 AJ1102（JX188454.1）为参考序列。手动置根将 G2 型与 S-INDEL、G1 型分开。
+
+The 2026 update covers PEDV spike sequences sampled in China. Duplicate sequences and clearly identified laboratory passage, vaccine and attenuated strains were excluded. The tree is manually rooted to separate G2 from S-INDEL and G1. AJ1102 (JX188454.1) provides the 4,158 nt S reference.
+
+Updated 2,149 tree tips, topology-based labels, mutations and Auspice frequencies.
+
 ## v1.2.0 - 2026-05-15
 
 Added Nextstrain/Auspice genotype dynamics support.

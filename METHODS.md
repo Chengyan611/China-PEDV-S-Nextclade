@@ -1,67 +1,28 @@
-# Methods
+# Methods · 2026 update
 
-## Source Data
+中国 PEDV S 基因分型数据集更新至 2026 年。去除重复序列、明确标注的实验室传代株及疫苗或减毒株，以 AJ1102（JX188454.1）为参考序列。手动置根将 G2 型与 S-INDEL、G1 型分开。
 
-The dataset was prepared from GenBank PEDV S gene sequences annotated as China isolates. The working reference set contains 2011 sequences after removal of recombinant sequences and records with unclear sampling information.
+The 2026 update covers PEDV spike sequences sampled in China. Duplicate sequences and clearly identified laboratory passage, vaccine and attenuated strains were excluded. The tree is manually rooted to separate G2 from S-INDEL and G1. AJ1102 (JX188454.1) provides the 4,158 nt S reference.
 
-The biological reference sequence is GenBank `JX188454.1`, corresponding to the PEDV AJ1102 spike sequence. The dataset reference sequence is named `PEDV_S_AJ1102` in `reference.fasta`.
+## Selection
 
-## Inclusion and Exclusion Criteria
+Of 9,920 downloaded records, 5,912 had China as their geographic source. Matching GenBank and FASTA sequences yielded 2,484 annotated S coding regions passing length (3,900–4,300 nt), reading frame, start, end and internal stop checks. We excluded 83 records with passage evidence and 3 vaccine or attenuated records. Ambiguous names or cell culture mentions alone did not establish passage history. We collapsed 248 redundant complete S records and one additional match after trimming to keep paired alignments comparable.
 
-Sequences were retained when they met the following criteria:
+## Tree and coordinates
 
-- PEDV spike(S)gene sequence;
-- China isolate/source record;
-- interpretable collection date;
-- sequence suitable for S-gene alignment and downstream phylogenetic placement;
-- not classified as recombinant in the working curation.
+MAFFT protein alignment and codon back-translation preserved the reading frame. The tree used 4,167 nt after terminal stop removal and trimAl filtering at 10% minimum occupancy. The supplied tree was rooted manually. The full alignment projected onto AJ1102, with terminal stop restored, supplied 4,158 reference positions for Augur 32.0.0 ancestral reconstruction, translation and export.
 
-Sequences were excluded when they had unclear sampling information, known or suspected recombination, severe quality problems, or insufficient information for time-aware dataset construction.
+Labels propagate from defining nodes down to descendant tips. A nested definition takes precedence. These operational labels need not each form an exclusive monophyletic group.
 
-## Alignment and Phylogenetic Processing
+| Label | Defining node |
+|---|---|
+| S-INDEL | NODE_00001 |
+| G1a | NODE_00012 |
+| G1b | NODE_00026 |
+| G2a | NODE_00285 |
+| G2b | NODE_00766 |
+| G2c | NODE_00943 |
 
-The curated sequences were aligned as PEDV S coding sequences. The reference coordinate system was rebuilt from the non-gap columns of `JX188454.1`(AJ1102), producing a 4158nt S reference coordinate. A reference tree was generated for the 2011-sequence reference set and rooted so that the G2 branch is separated from the G1/S-INDEL branches while retaining G1a,G1b,and S-INDEL in the tree.
+## Dates
 
-The exported `tree.json` includes:
-
-- tip metadata for clade and date visualization;
-- nucleotide branch mutations;
-- S amino acid branch mutations;
-- S-gene annotation for amino acid mutation display and entropy visualization;
-- an Auspice streamtree label based on PEDV genotype.
-
-## Frequency and Streamtree Visualization
-
-Tip frequency trajectories were generated with Augur 32.0.0 using the KDE method from the dated PEDV S reference tree and the curated collection-date metadata. The output was written as the Auspice sidecar file `china_pedv_s_genbank_tip-frequencies.json`, which enables the `frequencies` panel when the main dataset is loaded from `auspice/china_pedv_s_genbank.json`.
-
-The Auspice tree metadata were updated to include `tree`, `frequencies`, and `entropy` panels. A dedicated branch label named `pedv_genotype` was added to genotype-level stream starts, and `meta.stream_labels` was set to this field so Auspice can display a streamtree similar in concept to the dengue Nextstrain datasets. The default view remains the standard rectangular divergence tree because the PEDV S genotype sample sizes are highly unbalanced and G2a is split across multiple pure subtrees, making a default streamtree less readable.
-
-## Clade Curation
-
-The dataset uses the curated PEDV S genotype labels:
-
-- G1a
-- G1b
-- G2a
-- G2b
-- G2c
-- S-INDEL
-
-Clade labels were checked against the curated source assignment table. The current validation showed zero blank clade calls and zero mismatches against the source clade labels.
-
-## Dataset Files
-
-The Nextclade dataset directory contains the standard files needed by Nextclade Web:
-
-- `pathogen.json`
-- `reference.fasta`
-- `genome_annotation.gff3`
-- `tree.json`
-
-Additional curation outputs are stored in `supplementary/`.
-
-The Auspice display copy and frequency sidecar are stored in `auspice/`.
-
-## Reproducibility
-
-The repository stores the final dataset files, the supplementary curation tables, and the update scripts used to rebuild the AJ1102-reference dataset and add the Auspice frequency/streamtree configuration. The current build was generated with Docker image `nextstrain/base` using Augur 32.0.0 and validated with `nextstrain/nextclade:3.16.0`.
+Augur KDE used dated tips with quarterly pivots. Undated tips have zero weight. The tree uses genetic divergence for display. Internal date summaries are not inferred transmission dates. No systematic recombination exclusion was applied. Earlier build scripts and dated archives document historical versions.
